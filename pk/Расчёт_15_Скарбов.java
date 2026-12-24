@@ -194,6 +194,44 @@ public class Расчёт_15_Скарбов {
         }
     }
 
+    /** Строки истории из файла. */
+    public static java.util.List<String> historyLines() {
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        File file = historyFile();
+        if (!file.isFile()) {
+            return lines;
+        }
+        try {
+            for (String line : Files.readAllLines(file.toPath(), StandardCharsets.UTF_8)) {
+                if (!line.trim().isEmpty()) {
+                    lines.add(line);
+                }
+            }
+        } catch (IOException e) {
+            // строк нет
+        }
+        return lines;
+    }
+
+    /** Строки журнала из файла рядом с программой. */
+    public static java.util.List<String> journalLines() {
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        File file = new File(appDir(), LOG_FILE_NAME);
+        if (!file.isFile()) {
+            return lines;
+        }
+        try {
+            for (String line : Files.readAllLines(file.toPath(), StandardCharsets.UTF_8)) {
+                if (!line.trim().isEmpty()) {
+                    lines.add(line);
+                }
+            }
+        } catch (IOException e) {
+            // строк нет
+        }
+        return lines;
+    }
+
     /** Кнопка «Очистить»: историю очищаем, журнал не трогаем. */
     public static void clearAll(String employee) {
         try {

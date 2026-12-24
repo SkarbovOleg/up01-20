@@ -68,10 +68,13 @@ public class Форма_15_Скарбов {
 
         JButton button = new JButton("Рассчитать");
         JButton clearButton = new JButton("Очистить");
+        JButton transferButton = new JButton("Передать на телефон");
         button.setFont(FONT_BASE);
         clearButton.setFont(FONT_BASE);
+        transferButton.setFont(FONT_BASE);
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         buttons.setOpaque(false);
+        buttons.add(transferButton);
         buttons.add(clearButton);
         buttons.add(button);
         c.gridy = row;
@@ -110,6 +113,7 @@ public class Форма_15_Скарбов {
 
         button.addActionListener(e -> calculate());
         clearButton.addActionListener(e -> clearHistory());
+        transferButton.addActionListener(e -> openTransfer());
         machineField.addActionListener(e -> calculate());
         costField.addActionListener(e -> calculate());
         monthsField.addActionListener(e -> calculate());
@@ -156,6 +160,13 @@ public class Форма_15_Скарбов {
     private void showHistory() {
         String text = Расчёт_15_Скарбов.historyText();
         historyArea.setText(text.isEmpty() ? HISTORY_EMPTY : text);
+    }
+
+    /** Кнопка «Передать на телефон»: показать QR-коды истории и журнала. */
+    private void openTransfer() {
+        new Передача_15_Скарбов(
+                Расчёт_15_Скарбов.historyLines(),
+                Расчёт_15_Скарбов.journalLines());
     }
 
     public static void main(String[] args) {
