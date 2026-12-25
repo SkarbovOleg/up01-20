@@ -111,6 +111,9 @@ function nowTime() {
   return (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" +
          (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
 }
+function employeePrefix(name) {
+  return name ? name + ", " : "";
+}
 function money(v) {
   return Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(2);
 }
@@ -130,7 +133,7 @@ function calculate() {
            isFinite(cost) && cost > 0 && Number.isInteger(months) && months > 0;
   if (!ok) {
     el("result").textContent = "Ввод не принят";
-    journal.push("[ERROR] " + nowTime() + ", " + employee + ", " + machine + ", " +
+    journal.push("[ERROR] " + nowTime() + ", " + employeePrefix(employee) + machine + ", " +
                  costRaw + ", " + monthsRaw + " — Ввод не принят");
     save(); render();
     return;
@@ -138,7 +141,7 @@ function calculate() {
   var total = cost / months + cost * 0.1;
   var phrase = "Платёж месяца: " + money(total);
   el("result").textContent = phrase;
-  var line = nowTime() + ", " + employee + ", " + machine + ", " +
+  var line = nowTime() + ", " + employeePrefix(employee) + machine + ", " +
              costRaw + ", " + monthsRaw + " — " + phrase;
   hist.push(line);
   journal.push("[INFO] " + line);
